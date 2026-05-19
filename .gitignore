@@ -1,0 +1,11 @@
+venv/
+venvvenv/
+__pycache__/
+*.pyc
+.env
+Data/
+results.csv
+.ipynb_checkpoints/
+node_modules/
+dist/
+build/
