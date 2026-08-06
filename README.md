@@ -1,162 +1,507 @@
-## 📊 PipOpt – Trading Strategy Backtesting & Optimization Framework
-PipOpt is a **Python-based framework** for backtesting and optimizing trading strategies using signal data and historical market prices.
-It supports backtesting, stop-loss/take-profit optimization, and trading hours optimization with evolutionary algorithms like Genetic Algorithm (GA) and Particle Swarm Optimization (PSO).
-<p align="center">
-  <img src="PipOptLogo.png" width="200" alt="PipOpt Logo">
-</p>
+# 📊 PipOpt – AI Trading Strategy Backtesting & Optimization Framework
 
-### ⚡ Features
+<div align="center">
 
-  * **Fast Backtests:** Quickly run backtests using your signals and price data.
-  * **Parameter Optimization:** Find the best **stop-loss** and **take-profit** levels using powerful GA or PSO algorithms.
-  * **Optimal Trading Hours:** Discover the most profitable hours of the day to trade.
-  * **Comprehensive Metrics:** Evaluate strategy performance with a built-in suite of metrics.
-  * **Flexible Usage:** Work from your command line or use an interactive Jupyter Notebook.
 
------
 
-### 📂 Datasets Required
+### 🚀 Optimize Trading Strategies with AI-Powered Evolutionary Algorithms
 
-To use PipOpt, you need two CSV datasets with specific column names and formats:
+![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python)
+![Streamlit](https://img.shields.io/badge/Streamlit-Deployed-red?logo=streamlit)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Status](https://img.shields.io/badge/Status-Active-success)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Mac-blue)
 
-1.  **Signals File** (`Signals/Signals.csv`)
-    This file contains your trade signals.
+### 🌐 Live Demo
 
-    ```csv
-    timestamp,signal_type
-    2025-01-01 12:00:00,BUY
-    2025-01-01 12:10:00,SELL
-    ```
+### **https://pipopt-ai-trading.streamlit.app/**
 
-2.  **Price Data** (`Data/xauusd_1m.csv`)
-    This file holds the historical 1-minute OHLC data for the trading symbol.
+</div>
 
-    ```csv
-    time,open,high,low,close
-    2025-01-01 12:00:00,2050.2,2051.1,2049.8,2050.5
-    ```
+---
 
-> ⚠️ **Important:** Datasets must match this exact format. Otherwise, PipOpt won't parse them correctly.
+# 📖 Overview
 
------
+**PipOpt** is an AI-powered trading strategy optimization framework built using **Python**. It enables traders and researchers to evaluate, optimize, and analyze algorithmic trading strategies using historical market data and generated trading signals.
 
-### 🏃 Usage – Command Line
+Instead of manually testing hundreds of Stop Loss (SL), Take Profit (TP), and Trading Hour combinations, PipOpt automatically discovers the best parameters using advanced optimization algorithms like:
 
-You can run PipOpt using the `PipOptRun.py` entry script.
+- 🧬 Genetic Algorithm (GA)
+- 🐦 Particle Swarm Optimization (PSO)
 
-#### 🔹 Simple Backtest
+The framework provides detailed performance metrics, visualizations, and reports, making it suitable for quantitative traders, researchers, and students.
 
-Run a backtest with specified stop-loss and take-profit values:
+---
 
-```bash
-python PipOptRun.py --mode backtest --signals Signals/Signals.csv --prices Data/xauusd_1m.csv --sl_usd 2.5 --tp_usd 5.0
+# 🎯 Key Features
+
+## ⚡ Fast Strategy Backtesting
+
+- Execute thousands of trades in seconds.
+- Supports BUY and SELL signals.
+- Automatic trade execution.
+- Realistic trade simulation.
+
+---
+
+## 🧬 AI Parameter Optimization
+
+Automatically discover the optimal:
+
+- Stop Loss
+- Take Profit
+- Risk Reward Ratio
+
+using
+
+- Genetic Algorithm (GA)
+- Particle Swarm Optimization (PSO)
+
+---
+
+## ⏰ Trading Hours Optimization
+
+Find the most profitable trading hours automatically.
+
+Example:
+
+```
+Best Hours:
+08:00
+10:00
+13:00
+15:00
+21:00
 ```
 
-  * `--mode backtest`: Tells the script to run a backtest.
-  * `--sl_usd 2.5`: Sets the stop-loss to $2.5.
-  * `--tp_usd 5.0`: Sets the take-profit to $5.0.
+---
 
------
+## 📈 Performance Analytics
 
-#### 🔹 Optimize Stop-Loss & Take-Profit (GA / PSO)
-Find the optimal SL/TP values to maximize a chosen metric, like FinalBalance:
+PipOpt calculates professional trading metrics including:
 
-````bash
-python PipOpt.py --mode optimize_sl_tp --signals Signals/Signals.csv --prices Data/xauusd_1m.csv --optimizer ga --metric FinalBalance --pop_size 50 --gens 20
-````
-* `optimizer ga`: Selects the Genetic Algorithm. pso is also an option.
+✅ Final Balance
 
-* `metric FinalBalance`: The optimization's goal is to maximize the final account balance.
+✅ Win Rate
 
-You can also use other metrics for optimization. The available metrics are WinRate, SharpeRatio, SortinoRatio, ProfitFactor, MaxDrawDown, MaxRepeatedLoss, MaxRepeatedWin, LongTradesWinRate, ShortTradesWinRate, and TotalTrades. For example, to maximize the WinRate, you would use:
+✅ Profit Factor
 
-```Bash
-python PipOpt.py --mode optimize_sl_tp --signals Signals/Signals.csv --prices Data/xauusd_1m.csv --optimizer ga --metric WinRate --pop_size 50 --gens 20
-````
------
-#### 🔹 Optimize Trading Hours (GA / PSO)
+✅ Sharpe Ratio
 
-Discover the best trading hours for a given strategy:
+✅ Sortino Ratio
 
-```bash
-python PipOpt.py --mode optimize_hours --signals Signals/Signals.csv --prices Data/xauusd_1m.csv --optimizer pso --sl_usd 3.0 --tp_usd 4.5 --metric ProfitFactor --num_hours 5
+✅ Maximum Drawdown
+
+✅ Total Trades
+
+✅ Long Trade Win Rate
+
+✅ Short Trade Win Rate
+
+✅ Maximum Winning Streak
+
+✅ Maximum Losing Streak
+
+---
+
+## 📊 Interactive Dashboard
+
+The Streamlit application provides:
+
+- Upload datasets
+- Configure optimization
+- View charts
+- Compare results
+- Download reports
+
+---
+
+# 🌐 Live Application
+
+## Try PipOpt Online
+
+### 👉 https://pipopt-ai-trading.streamlit.app/
+
+No installation required.
+
+Simply:
+
+- Upload your datasets
+- Select optimization mode
+- Run optimization
+- Analyze results
+
+---
+
+# 📂 Project Structure
+
+```
+PipOpt/
+│
+├── Data/
+│   └── xauusd_1m.csv
+│
+├── Signals/
+│   └── Signals.csv
+│
+├── Core/
+│   ├── Backtester.py
+│   ├── Metrics.py
+│   ├── Optimizers.py
+│   └── Utils.py
+│
+├── Streamlit/
+│   └── app.py
+│
+├── PipOpt.py
+├── PipOptRun.py
+├── PipOpt_Notebook.ipynb
+├── requirements.txt
+└── README.md
 ```
 
-  * `--num_hours 5`: The script will find the top 5 most profitable hours.
+---
 
------
+# 📂 Required Datasets
 
-### 🧬 Evolutionary Algorithms
+PipOpt requires **two CSV files**.
 
-PipOpt uses advanced algorithms to find optimal solutions more effectively than brute-force methods.
+---
 
-| Algorithm | Analogy | Description |
-| :--- | :--- | :--- |
-| **Genetic Algorithm (GA)** | Natural Selection  | Mimics evolution by creating a population of solutions, which "breed" and "mutate" over generations to produce increasingly better solutions. |
-| **Particle Swarm Optimization (PSO)** | Bird Flocking  | Inspired by social behavior, particles (solutions) "fly" through the search space, adjusting their path based on their own best-found position and the best-found position of the entire swarm. |
+## 1️⃣ Trading Signals
 
------
+```
+Signals/Signals.csv
+```
 
-### 📓 Jupyter Notebook Version
+Example
 
-For an interactive, hands-on experience, you can use the included Jupyter Notebook version. You can load data, run optimizations, and visualize results directly in your browser.
+```csv
+timestamp,signal_type
+2025-01-01 12:00:00,BUY
+2025-01-01 12:10:00,SELL
+2025-01-01 12:20:00,BUY
+```
+
+---
+
+## 2️⃣ Historical Price Data
+
+```
+Data/xauusd_1m.csv
+```
+
+Example
+
+```csv
+time,open,high,low,close
+2025-01-01 12:00:00,2050.2,2051.1,2049.8,2050.5
+```
+
+> **Important:** The column names and format must exactly match the examples above.
+
+---
+
+# 🚀 Installation
+
+Clone the repository
+
+```bash
+git clone https://github.com/yourusername/PipOpt.git
+
+cd PipOpt
+```
+
+Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# 💻 Usage
+
+## Backtesting
+
+```bash
+python PipOpt.py \
+--mode backtest \
+--signals Signals/Signals.csv \
+--prices Data/xauusd_1m.csv \
+--sl_usd 2.5 \
+--tp_usd 5.0
+```
+
+---
+
+## Optimize Stop Loss & Take Profit
+
+### Genetic Algorithm
+
+```bash
+python PipOpt.py \
+--mode optimize_sl_tp \
+--signals Signals/Signals.csv \
+--prices Data/xauusd_1m.csv \
+--optimizer ga \
+--metric FinalBalance \
+--pop_size 50 \
+--gens 20
+```
+
+---
+
+### Particle Swarm Optimization
+
+```bash
+python PipOpt.py \
+--mode optimize_sl_tp \
+--signals Signals/Signals.csv \
+--prices Data/xauusd_1m.csv \
+--optimizer pso \
+--metric ProfitFactor
+```
+
+---
+
+## Optimize Trading Hours
+
+```bash
+python PipOpt.py \
+--mode optimize_hours \
+--signals Signals/Signals.csv \
+--prices Data/xauusd_1m.csv \
+--optimizer ga \
+--metric ProfitFactor \
+--num_hours 5
+```
+
+---
+
+# 📊 Available Optimization Metrics
+
+| Metric | Description |
+|----------|-------------|
+| FinalBalance | Final account balance |
+| WinRate | Percentage of winning trades |
+| ProfitFactor | Gross Profit / Gross Loss |
+| SharpeRatio | Risk-adjusted return |
+| SortinoRatio | Downside risk-adjusted return |
+| MaxDrawDown | Maximum capital decline |
+| TotalTrades | Number of executed trades |
+| MaxRepeatedWin | Longest winning streak |
+| MaxRepeatedLoss | Longest losing streak |
+| LongTradesWinRate | Long trade success rate |
+| ShortTradesWinRate | Short trade success rate |
+
+---
+
+# 🧬 Optimization Algorithms
+
+## 🧬 Genetic Algorithm (GA)
+
+Inspired by natural evolution.
+
+Workflow
+
+```
+Population
+
+↓
+
+Selection
+
+↓
+
+Crossover
+
+↓
+
+Mutation
+
+↓
+
+New Generation
+
+↓
+
+Best Solution
+```
+
+---
+
+## 🐦 Particle Swarm Optimization (PSO)
+
+Inspired by bird flocking.
+
+Each particle learns from:
+
+- Personal Best
+- Global Best
+
+to converge toward the optimal solution.
+
+---
+
+# 📈 Example Workflow
+
+```
+Upload Signals
+
+↓
+
+Upload Price Data
+
+↓
+
+Choose Mode
+
+↓
+
+Run Backtest
+
+↓
+
+Optimize Parameters
+
+↓
+
+Analyze Metrics
+
+↓
+
+Download Results
+```
+
+---
+
+# 📸 Screenshots
+
+You can add screenshots here.
+
+```
+assets/
+
+home.png
+
+dashboard.png
+
+optimization.png
+
+results.png
+```
+
+Example
+
+```markdown
+![Home](assets/home.png)
+
+![Optimization](assets/optimization.png)
+
+![Results](assets/results.png)
+```
+
+---
+
+# 📓 Jupyter Notebook
+
+Run
 
 ```bash
 jupyter notebook PipOpt_Notebook.ipynb
 ```
 
------
+Ideal for
 
-### 📈 Performance Metrics
+- Research
+- Experimentation
+- Data Analysis
+- Educational Purposes
 
-PipOpt provides a comprehensive suite of metrics to help you analyze your strategy's performance.
+---
 
-| Metric | Meaning |
-| :--- | :--- |
-| **Win Rate** | The percentage of trades that are profitable. |
-| **Profit Factor** | The ratio of total profits to total losses; a value \> 1 indicates a profitable strategy. |
-| **Sharpe Ratio** | Measures risk-adjusted return, showing how well a return compensates for risk. |
-| **Sortino Ratio** | Measures the risk-adjusted return by using only the downside deviation of returns. |
-| **Max Drawdown** | The largest drop in the account balance from a peak to a subsequent trough. |
-| **Final Balance** | The total capital remaining after all trades. |
-| **Max Consecutive Wins/Losses** | The longest consecutive number of winning or losing trades. |
-| **Long/Short Win Rate** | Shows if the strategy is biased towards long or short positions. |
+# 🔧 Technologies Used
 
------
+- Python
+- Streamlit
+- Pandas
+- NumPy
+- Plotly
+- Matplotlib
+- DEAP
+- PySwarms
+- QuantStats
 
-### 🚀 Getting Started
+---
 
-To begin using PipOpt, you first need to prepare your data.
+# 🤝 Contributing
 
-1.  **Prepare Your Data**: Create two CSV files: one for your strategy's entry points and one for the symbol's 1-minute historical data. There are sample datasets included in the repository for a strategy's entry points and a matching `xauusd_1m` timeframe.
+Contributions are welcome.
 
-2.  **Clone the Repository**:
+1. Fork the repository
 
-    ```bash
-    git clone https://github.com/yourusername/PipOpt.git
-    cd PipOpt
-    ```
+2. Create a feature branch
 
-3.  **Install Dependencies**:
+```
+git checkout -b feature-name
+```
 
-    ```bash
-    pip install -r requirements.txt
-    ```
+3. Commit changes
 
-4.  **Run Backtesting or Optimization**: Now you can run the commands provided in the "Usage – Command Line" section above. For example, to run a simple backtest:
+```
+git commit -m "Added new feature"
+```
 
-    ```bash
-    python PipOpt.py --mode backtest --signals Signals/Signals.csv --prices Data/xauusd_1m.csv --sl_usd 2.5 --tp_usd 5.0
-    ```
+4. Push
 
-    ```bash
-    python PipOpt.py --mode optimize_sl_tp --signals Signals/Signals.csv --prices Data/xauusd_1m.csv --optimizer ga --metric FinalBalance --pop_size 50 --gens 20
-    ```
+```
+git push origin feature-name
+```
 
+5. Create a Pull Request
 
-### 📜 License
-This project is licensed under the MIT License.
+---
 
+# 🛣️ Future Roadmap
 
+- ✅ Multi-symbol support
+- ✅ Multi-timeframe optimization
+- ✅ Portfolio backtesting
+- ✅ Walk-forward optimization
+- ✅ Monte Carlo simulation
+- ✅ Risk management module
+- ✅ Machine Learning-based parameter prediction
+- ✅ AI Strategy Recommendation System
+- ✅ Cloud report generation
+- ✅ Export PDF reports
 
+---
 
+# 👨‍💻 Author
+
+**Dhruv Mali**
+
+AI / Machine Learning Developer
+
+Portfolio:
+https://dhruv-ml-engineer.netlify.app/
+
+LinkedIn:
+https://www.linkedin.com/in/dhruv-mali-b6305027a/
+
+---
+
+# ⭐ Support
+
+If you found this project useful,
+
+please ⭐ Star the repository.
+
+It helps others discover the project and motivates future development.
+
+---
+
+# 📜 License
+
+This project is licensed under the **MIT License**.
